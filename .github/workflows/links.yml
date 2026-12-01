@@ -1,0 +1,41 @@
+name: Link check
+
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays, 8am Omaha (CST)
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          # LinkedIn answers 999 to every bot, so it can't be checked this way.
+          args: >-
+            --no-progress --max-retries 3
+            --root-dir ${{ github.workspace }}
+            --exclude 'linkedin\.com'
+            './*.html'
+          # A PR with a broken link fails; the weekly run opens an issue instead.
+          fail: ${{ github.event_name == 'pull_request' }}
+
+      - name: Open or update an issue
+        if: github.event_name != 'pull_request' && steps.lychee.outputs.exit_code != 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --search 'in:title "Broken links"' --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file lychee/out.md
+          else
+            gh issue create --title "Broken links" --body-file lychee/out.md
+          fi
