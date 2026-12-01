@@ -20,10 +20,12 @@ jobs:
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           # LinkedIn answers 999 to every bot, so it can't be checked this way.
+          # The site's own absolute URLs (canonical) only exist after deploy; local links are checked as files.
           args: >-
             --no-progress --max-retries 3
             --root-dir ${{ github.workspace }}
-            --exclude 'linkedin\.com'
+            --fallback-extensions html
+            --exclude 'linkedin\.com' --exclude '^https://johnmorrow\.dev'
             './*.html'
           # A PR with a broken link fails; the weekly run opens an issue instead.
           fail: ${{ github.event_name == 'pull_request' }}
