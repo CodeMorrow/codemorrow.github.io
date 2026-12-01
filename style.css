@@ -55,3 +55,22 @@ section { border-top: 1px solid var(--rule); padding-top: 2rem; margin-top: 2.5r
 .plain li + li { margin-top: 0.25rem; }
 
 footer { margin-top: 3rem; color: var(--muted); font-size: 0.875rem; }
+
+@media print {
+  /* Paper is white even when the system is in dark mode. */
+  :root {
+    --bg: #fff;
+    --text: #000;
+    --muted: #444;
+    --rule: #ccc;
+    --accent: #000;
+    color-scheme: light;
+  }
+  body { max-width: none; padding: 0; font-size: 11pt; }
+  section { margin-top: 1.25rem; padding-top: 1rem; }
+  .job { break-inside: avoid; }
+  h2, .job header { break-after: avoid; }
+  /* Contact links are useless on paper without their address. */
+  .links a::after { content: " (" attr(href) ")"; color: var(--muted); font-size: 0.875em; }
+  .links { flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+}
