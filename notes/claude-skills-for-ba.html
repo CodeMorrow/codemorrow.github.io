@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How I use Claude skills for business analysis · John Morrow</title>
-  <meta name="description" content="Three Claude skills I built for user stories, defect write-ups and requirements, what I check every time, and when a skill is worth building.">
+  <title>What I've learned building Claude skills for business analysis · John Morrow</title>
+  <meta name="description" content="Lessons from building Claude skills for user stories, defect write-ups and requirements: where a skill helps, what to check, and when not to build one.">
   <link rel="canonical" href="https://johnmorrow.dev/notes/claude-skills-for-ba">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://johnmorrow.dev/notes/claude-skills-for-ba">
-  <meta property="og:title" content="How I use Claude skills for business analysis">
+  <meta property="og:title" content="What I've learned building Claude skills for business analysis">
   <meta property="og:image" content="https://johnmorrow.dev/og.png">
   <link rel="icon" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -17,51 +17,51 @@
 <body>
   <header>
     <a href="/"><img class="logo" src="/favicon.png" alt="John Morrow, home" width="50" height="45"></a>
-    <h1>How I use Claude skills for business analysis</h1>
+    <h1>What I've learned building Claude skills for business analysis</h1>
     <p class="role">John Morrow · <time datetime="2026-12">December 2026</time></p>
   </header>
 
   <main>
     <section>
-      <p>I'm a business analyst on a team that builds enterprise business software. Much of my week is writing things down in a consistent shape: user stories, defect write-ups, requirements documents. The shape matters because developers, testers and product owners all read these documents and expect the same things in the same places.</p>
-      <p>A Claude "skill" is a saved set of instructions for one kind of task. It tells Claude what steps to follow, what the output should look like, and what to check before calling it done. I've built several for my own work. Three of them have made a real difference.</p>
+      <p>A lot of business analysis is writing things down in a consistent shape: user stories, defect write-ups, requirements. The shape matters because developers, testers and product owners all read these documents and expect the same things in the same places.</p>
+      <p>A Claude "skill" is a saved set of instructions for one kind of task. It tells Claude what steps to follow, what the output should look like, and what to check before calling it done. I've built several for business analysis work. These are the lessons, with three common BA tasks as examples.</p>
     </section>
 
     <section>
-      <h2>Writing user stories</h2>
-      <p><strong>Before.</strong> <mark>[FILL IN: how you wrote stories before and what went wrong.]</mark></p>
-      <p><strong>What the skill does.</strong> I give it a rough feature idea or an existing story. It can write the story, split a large one into smaller pieces, add acceptance criteria, or check the story against our team's definition of "ready for development." I made the acceptance criteria short and testable, each describing one result you can see.</p>
-      <p><strong>After.</strong> <mark>[FILL IN: time saved per story, fewer questions from developers or testers, whether teammates use it.]</mark></p>
+      <h2>Build for the task that goes wrong the same way every time</h2>
+      <p>User stories are a good example. Without a fixed routine, acceptance criteria vary with whoever wrote them and how rushed they were. The "ready for development" check gets applied when there's time and skipped when there isn't. And going from a rough idea to a complete story is slower than it should be.</p>
+      <p>A story skill takes a rough feature idea or an existing story. It can write the story, split a large one into smaller pieces, add acceptance criteria, or check the story against the team's definition of ready. I keep the acceptance criteria short and testable, each describing one result you can see.</p>
+      <p>The win isn't that Claude writes better than a person. It's that the checklist runs every time, including on a busy Friday afternoon.</p>
     </section>
 
     <section>
-      <h2>Documenting defects</h2>
-      <p><strong>Before.</strong> <mark>[FILL IN: what a defect write-up took before.]</mark></p>
-      <p><strong>What the skill does.</strong> Given a reported problem, the skill walks through a fixed routine. It works out what the person actually saw, tries to reproduce it, and separates what is confirmed from what is only claimed. It then produces two documents: a short definition of the defect, and a longer file of supporting evidence. It doesn't rule out a possible cause without direct evidence.</p>
-      <p><strong>After.</strong> <mark>[FILL IN: time per defect, fewer reopened or bounced tickets.]</mark></p>
+      <h2>Make the skill separate what's confirmed from what's claimed</h2>
+      <p>Defect write-ups usually go wrong in three ways. Working out what the person actually saw takes a lot of digging. The reproduction steps come out incomplete. And the ticket bounces back and forth while everyone asks follow-up questions.</p>
+      <p>A defect skill walks through a fixed routine. It works out what the person actually saw, tries to reproduce it, and separates what is confirmed from what is only claimed. It then produces two documents: a short definition of the defect, and a longer file of supporting evidence. It doesn't rule out a possible cause without direct evidence.</p>
+      <p>That separation is the part I'd keep if I could keep only one. A developer can start from steps and evidence instead of a question, and a guess can't quietly turn into a fact on its way through the ticket.</p>
     </section>
 
     <section>
-      <h2>Gathering requirements</h2>
-      <p><strong>Before.</strong> <mark>[FILL IN: how requirements were gathered and written up before, and the usual gaps.]</mark></p>
-      <p><strong>What the skill does.</strong> For a new feature, it produces a full requirements document in one pass. The document has functional requirements, non-functional requirements (performance, security, audit needs) and draft acceptance criteria. The result is a first draft for me to challenge and edit. I'm still the one deciding what is right.</p>
-      <p><strong>After.</strong> <mark>[FILL IN: time saved, fewer missed requirements found late.]</mark></p>
+      <h2>Use it for the first draft, not the decision</h2>
+      <p>Requirements gaps tend to surface late. Performance, security and audit needs come up after design. Edge cases show up in testing. And when every document has a different shape, readers have to hunt for what they need.</p>
+      <p>A requirements skill produces a full first draft in one pass, always in the same shape: functional requirements, non-functional requirements, and draft acceptance criteria. Because the non-functional section is always there, it gets thought about up front instead of remembered later. Writing the acceptance criteria early is where missing edge cases tend to show up.</p>
+      <p>It's a draft for me to challenge and edit. I'm still the one deciding what is right.</p>
     </section>
 
     <section>
-      <h2>What I check every time</h2>
+      <h2>Review everything</h2>
       <p>Skills don't remove the need to review. Claude's drafts can sound confident and still be wrong, so I read each output against the source material. I also label claims in research documents as certain, likely or a guess, so I know what I verified. Nothing goes to anyone else until I've read it.</p>
     </section>
 
     <section>
-      <h2>When a skill is worth building</h2>
-      <p><strong>It's worth it when the task repeats and the format is fixed.</strong> All three skills above cover work I do many times, where the output has to look the same every time and the cost of leaving something out is real. A skill turns "what I should remember to include" into a checklist I don't have to remember.</p>
-      <p><strong>It isn't worth it for one-off or judgment-heavy work.</strong> If a task happens a few times a year, or every case needs different thinking, a skill adds upkeep without saving time. <mark>[FILL IN: a skill you built and dropped, and why.]</mark> A good conversation with Claude works better for those tasks.</p>
+      <h2>Know when not to build one</h2>
+      <p><strong>It's worth it when the task repeats and the format is fixed.</strong> All three examples are work a BA does many times, where the output has to look the same every time and leaving something out has a real cost. A skill turns "what I should remember to include" into a checklist I don't have to remember.</p>
+      <p><strong>It isn't worth it for one-off or judgment-heavy work.</strong> If a task happens a few times a year, or every case needs different thinking, a skill adds upkeep without saving time. A good conversation with Claude works better for those.</p>
     </section>
   </main>
 
   <footer>
-    <p><a href="/">← johnmorrow.dev</a></p>
+    <p><a href="/">← johnmorrow.dev</a> · Views are my own.</p>
   </footer>
 </body>
 </html>
