@@ -68,7 +68,7 @@ footer { margin-top: 3rem; color: var(--muted); font-size: 0.875rem; }
   }
   body { max-width: none; padding: 0; font-size: 11pt; }
   section { margin-top: 1.25rem; padding-top: 1rem; }
-  .job, h2, h3 { break-inside: avoid; }
+  .job { break-inside: avoid; }
   h2, .job header { break-after: avoid; }
   /* Contact links are useless on paper without their address. */
   .links a::after { content: " (" attr(href) ")"; color: var(--muted); font-size: 0.875em; }
