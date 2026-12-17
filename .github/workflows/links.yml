@@ -26,7 +26,7 @@ jobs:
             --root-dir ${{ github.workspace }}
             --fallback-extensions html
             --exclude 'linkedin\.com' --exclude '^https://johnmorrow\.dev'
-            './*.html'
+            './**/*.html'
           # A PR with a broken link fails; the weekly run opens an issue instead.
           fail: ${{ github.event_name == 'pull_request' }}
 
