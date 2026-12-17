@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How we cut active defects from 120 to 20 without pausing feature work · John Morrow</title>
+  <meta name="description" content="A one-week bug-fix sprint after every two feature sprints took a stuck backlog from about 120 defects to under 20 in less than a year, while feature work kept shipping.">
+  <link rel="canonical" href="https://johnmorrow.dev/notes/defects-120-to-20">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://johnmorrow.dev/notes/defects-120-to-20">
+  <meta property="og:title" content="How we cut active defects from 120 to 20 without pausing feature work">
+  <meta property="og:description" content="A one-week bug-fix sprint after every two feature sprints took a stuck backlog from about 120 defects to under 20 in less than a year, while feature work kept shipping.">
+  <meta property="og:image" content="https://johnmorrow.dev/notes/defects-120-to-20-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How we cut active defects from 120 to 20 without pausing feature work, by John Morrow">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a href="/"><img class="logo" src="/favicon.png" alt="John Morrow, home" width="50" height="45"></a>
+    <h1>How we cut active defects from 120 to 20 without pausing feature work</h1>
+    <p class="role">John Morrow · <time datetime="2026-12">December 2026</time></p>
+  </header>
+
+  <main>
+    <section>
+      <p>Shortly after I joined From Now On, the team behind the FanX mobile platform, our defect backlog was at roughly 120. For about a year, that number barely moved. Every sprint we fixed some bugs, and every sprint new ones came in.</p>
+      <p>Nobody was ignoring the bugs. The problem was how they got scheduled. This is what we changed, and what I'd tell another team stuck in the same place.</p>
+    </section>
+
+    <section>
+      <h2>"Fit bugs in where they fit" doesn't shrink a backlog</h2>
+      <p>We worked defects in every sprint, alongside feature work. But priority features always came first, and that was the right call. So the bugs that got fixed were the urgent ones. The smaller, less critical defects kept getting pushed to the next sprint, and those were the ones piling up.</p>
+      <p>Stopping feature work to clear the backlog wasn't an option either. We needed a way to do both.</p>
+    </section>
+
+    <section>
+      <h2>Give the small bugs their own time</h2>
+      <p>After I moved into QA, I started helping my director run our Scrum meetings and sat in on more planning. That's where I proposed a change to our rhythm: two regular two-week sprints, then one one-week sprint for bug fixes only.</p>
+      <p>We still fixed bugs in the regular sprints when they fit. The difference was that the feature sprints could stay focused on priority work, and the smaller defects finally had a planned place to go instead of waiting for leftover time.</p>
+    </section>
+
+    <section>
+      <h2>How it went</h2>
+      <p>We started in the spring. By December, active defects were below 20. From there we set a tighter goal: 10 or fewer reported defects.</p>
+      <p>Once the backlog stayed down, we stopped doing the bug-fix sprints. We kept them in our back pocket, with a clear rule: if defects climbed back above 20, the bug-fix sprints came back.</p>
+    </section>
+
+    <section>
+      <h2>What I'd tell another team</h2>
+      <p><strong>A backlog that won't shrink is usually a scheduling problem.</strong> If bugs only get leftover time, the small ones never get any. Give them a fixed, protected slot.</p>
+      <p><strong>Keep it small and predictable.</strong> One week out of every five was enough. Because the bug-fix week came on a regular cycle, it was easy to plan around, and feature work never stopped.</p>
+      <p><strong>Decide when to stop, and when to start again.</strong> A threshold you agree on ahead of time turns a cleanup project into a habit you can switch back on.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="/">← johnmorrow.dev</a> · Views are my own.</p>
+  </footer>
+  <!-- Cloudflare Web Analytics: cookie-free page counts -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0a1c985a495a4707a33aba3341301180"}'></script>
+</body>
+</html>
