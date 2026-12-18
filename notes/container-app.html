@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How a container app unblocked schools stuck on Apple developer accounts · John Morrow</title>
+  <meta name="description" content="Many schools that wanted a branded app couldn't get into an Apple developer account. One shared app, set up with data instead of a new build, got every one of them live.">
+  <link rel="canonical" href="https://johnmorrow.dev/notes/container-app">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://johnmorrow.dev/notes/container-app">
+  <meta property="og:title" content="How a container app unblocked schools stuck on Apple developer accounts">
+  <meta property="og:description" content="Many schools that wanted a branded app couldn't get into an Apple developer account. One shared app, set up with data instead of a new build, got every one of them live.">
+  <meta property="og:image" content="https://johnmorrow.dev/notes/container-app-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How a container app unblocked schools stuck on Apple developer accounts, by John Morrow">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a href="/"><img class="logo" src="/favicon.png" alt="John Morrow, home" width="50" height="45"></a>
+    <h1>How a container app unblocked schools stuck on Apple developer accounts</h1>
+    <p class="role">John Morrow · <time datetime="2026-12">December 2026</time></p>
+  </header>
+
+  <main>
+    <section>
+      <p>At Snap! Mobile, every school on FanX got its own app in the App Store, with its name, its logo and its colors. Customers loved that. But a growing number of them never made it to launch, and the reason had nothing to do with our product.</p>
+      <p>This is how we got those customers live, what it cost us, and what I'd tell another team that finds its growth stuck behind someone else's account.</p>
+    </section>
+
+    <section>
+      <h2>The blocker wasn't ours to fix</h2>
+      <p>Each school's app had to be published under that school's own Apple developer account. For a large district with an IT department, that was routine. For a lot of our smaller colleges and high schools, it wasn't.</p>
+      <p>Some had no IT staff at all. Some had an account, but the person who managed it had left, and getting access back took far longer than anyone expected. Booster clubs that wanted an app often had no D-U-N-S number of their own, which Apple requires for an organization account, and no way to use the school's. Customers had signed up, and then they waited.</p>
+    </section>
+
+    <section>
+      <h2>The option we tried first</h2>
+      <p>The obvious fix was to publish every school's app under our own developer account. We asked Apple about it, and it never went anywhere. Apple's rules for apps built from a common template meant each branded app needed its own account. So we had to change what we shipped.</p>
+    </section>
+
+    <section>
+      <h2>One app, many schools</h2>
+      <p>We built a container app: a single app, published under our own account, where fans search for their school and follow it. Adding a school no longer meant a new build. It meant setting up the school's data on the back end, which is much lighter work than building an app and taking it through Apple and Google review.</p>
+    </section>
+
+    <section>
+      <h2>What we gave up</h2>
+      <p>The trade-offs were real, and we were upfront about them with customers:</p>
+      <ul>
+        <li>No official App Store listing in the school's name. Fans downloaded an app named after our company, not their school.</li>
+        <li>Less room for branding. Schools couldn't style the app in their own colors as fully as a custom app allowed.</li>
+        <li>A longer first run. Fans had to find and follow their school before they saw anything useful.</li>
+      </ul>
+      <p>For a school that otherwise had no app at all, those were easy trades to accept.</p>
+    </section>
+
+    <section>
+      <h2>How it went</h2>
+      <p>Every school that had been stuck got onboarded. New customers went live faster too, because setting up data took far less time than a custom build and two app store reviews.</p>
+      <p>It also turned out to be a good bridge. Schools that still wanted a fully custom app could start in the container app right away, hand it out to their fans, and move to their own branded app once their Apple account was sorted out.</p>
+    </section>
+
+    <section>
+      <h2>What I'd tell another team</h2>
+      <p><strong>Look at where signed customers stop moving.</strong> Our stall wasn't in sales or in the product. It was in a setup step that depended on the customer, and that step was hardest for exactly the customers with the fewest resources.</p>
+      <p><strong>Ship the less perfect version that removes the dependency.</strong> A shared app was a step down from a custom one, but it was a step up from nothing, and that was the real alternative for these schools.</p>
+      <p><strong>Let the fallback be a path, not a dead end.</strong> Because schools could move from the container app to a custom app later, choosing it never closed a door. That made it an easy yes for customers.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="/">← johnmorrow.dev</a> · Views are my own.</p>
+  </footer>
+  <!-- Cloudflare Web Analytics: cookie-free page counts -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0a1c985a495a4707a33aba3341301180"}'></script>
+</body>
+</html>
